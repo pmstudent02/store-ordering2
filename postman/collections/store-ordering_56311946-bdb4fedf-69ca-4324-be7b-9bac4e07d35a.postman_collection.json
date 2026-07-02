@@ -1,0 +1,279 @@
+{
+  "info": {
+    "_postman_id": "bdb4fedf-69ca-4324-be7b-9bac4e07d35a",
+    "name": "store-ordering",
+    "description": "Meridian store ordering. PROBLEM STATE: only ~25% test coverage (1 of 4 requests). The 'Submit order' endpoint has a saved 500 example to reproduce the morning-window 5xx spike. Lab goal: raise coverage to >=60% and assert the failure condition.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List open orders",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));"
+            ],
+            "id": "5989aa19-c403-4971-a0f1-fcb7577fe88f"
+          }
+        }
+      ],
+      "id": "02f3affb-d8f2-4a1a-ae68-3101693eecfc",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/orders?status=open",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orders"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "open"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "1a0f2824-e502-427b-b523-c57a5990d5d5",
+          "name": "200 - open",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"orders\": [\n    {\n      \"id\": \"O-100\"\n    },\n    {\n      \"id\": \"O-101\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Submit order",
+      "id": "e16911a7-20fd-49d7-81b2-72ed1804821f",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"store\": \"S-22\",\n  \"lines\": [\n    {\n      \"sku\": \"SKU-1\",\n      \"qty\": 10\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/orders",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "bf6846e4-88f0-49f4-ab08-c7f992e5797e",
+          "name": "201 - created",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"id\": \"O-200\",\n  \"accepted\": true\n}"
+        },
+        {
+          "id": "75d5ca61-a538-4886-a71d-d610ed174e36",
+          "name": "500 - morning spike",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"error\": \"order_queue_timeout\",\n  \"detail\": \"upstream inventory lock\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get order",
+      "id": "a67a7d7c-a757-4039-9213-091c085973e5",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/orders/O-100",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orders",
+            "O-100"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "ea4150cb-ca17-44a6-99de-f043f90b5edc",
+          "name": "200 - order",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"id\": \"O-100\",\n  \"status\": \"open\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cancel order",
+      "id": "edaa55b6-e49f-46c7-a19d-7634b064fade",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/orders/O-100/cancel",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "orders",
+            "O-100",
+            "cancel"
+          ]
+        }
+      },
+      "response": [
+        {
+          "id": "b790f4d1-777a-4bca-8382-0a20719336f7",
+          "name": "200 - cancelled",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}",
+              "host": [
+                "{{baseUrl}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "responseTime": null,
+          "body": "{\n  \"id\": \"O-100\",\n  \"status\": \"cancelled\"\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "{{baseUrl}}"
+    }
+  ]
+}
